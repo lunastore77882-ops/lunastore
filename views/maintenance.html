@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>{{storeName}} — Texniki xidmət</title>
+  <link rel="icon" href="{{favicon}}" />
+  <link rel="stylesheet" href="/css/theme-base.css" />
+  <link rel="stylesheet" href="/theme.css" />
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; font-family: system-ui, sans-serif; background: rgb(var(--primary-900)); color: #e7e5e4; }
+    main { max-width: 28rem; text-align: center; }
+    .logo { display: inline-block; padding: .75rem 1rem; border-radius: 1rem; background: #fff; }
+    .logo img { display: block; height: 72px; max-width: 220px; object-fit: contain; }
+    h1 { margin: 1.5rem 0 .5rem; font-size: 1.5rem; color: rgb(var(--accent-300)); }
+    p { line-height: 1.6; }
+    small { display: block; margin-top: 1.5rem; color: #a8a29e; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="logo"><img src="{{logo}}" alt="{{storeName}}" /></span>
+    <h1>Texniki xidmət</h1>
+    <p>{{maintenanceText}}</p>
+    <small>{{phone}} · {{email}}</small>
+  </main>
+</body>
+</html>

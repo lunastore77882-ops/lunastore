@@ -1,0 +1,190 @@
+{
+  "settings": {
+    "cashbackPercent": 2,
+    "storeName": "Luna",
+    "phone": "+994 50 123 45 67",
+    "address": "Bakı ş., Nizami küç. 45 / Gəncə ş., Heydər Əliyev pr.",
+    "email": "info@luna.az",
+    "logo": "/logo-web.png",
+    "favicon": "/logo-web.png"
+  },
+  "banners": [
+    {
+      "id": 1,
+      "title": "Luna — Yeni Mövsüm Kolleksiyası",
+      "subtitle": "Kosmetika, dəriyə qulluq və qadın geyimlərində 30%-ə qədər endirim və 5% keşbek!",
+      "badge": "YENİ KAMPANİYA",
+      "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1400&q=80"
+    },
+    {
+      "id": 2,
+      "title": "Zərif Geyim və Üst Geyimləri",
+      "subtitle": "Hər rəng və ölçüdə seçilmiş, keyfiyyətli parçalardan hazırlanmış yeni modellər.",
+      "badge": "KOLEKSİYA",
+      "image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&q=80"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Kosmetika",
+      "isClothing": false,
+      "subcategories": [
+        { "id": 101, "name": "Dodaq Boyaları" },
+        { "id": 102, "name": "Üz Makiyajı" },
+        { "id": 103, "name": "Göz Makiyajı" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Üz və Saç Baxımı",
+      "isClothing": false,
+      "subcategories": [
+        { "id": 201, "name": "Serumlar və Kremlər" },
+        { "id": 202, "name": "Şampun və Maskalar" }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Ev Təmizliyi",
+      "isClothing": false,
+      "subcategories": [
+        { "id": 301, "name": "Mətbəx" },
+        { "id": 302, "name": "Vanna Otağı" }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Geyim",
+      "isClothing": true,
+      "subcategories": [
+        { "id": 401, "name": "Gödəkcələr" },
+        { "id": 402, "name": "Donlar" },
+        { "id": 403, "name": "Kardiganlar" }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Velvet Mat Dodaq Boyası",
+      "categoryId": 1,
+      "subcategoryId": 101,
+      "price": 18,
+      "discount": 10,
+      "stock": 25,
+      "isNew": true,
+      "showAbout": true,
+      "about": "Uzunömürlü, nəmləndirici mat dodaq boyası. 12 saata qədər qalıcılıq təmin edir.",
+      "showIngredients": true,
+      "ingredients": "E vitamini, Jojoba yağı, təbii arı mumu, mineral piqmentlər.",
+      "showUsage": true,
+      "usage": "Təmiz və quru dodaqlara mərkəzdən kənarlara doğru bərabər şəkildə çəkin.",
+      "sizes": [],
+      "colorVariants": [],
+      "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&q=80"
+    },
+    {
+      "id": 2,
+      "name": "Hialuron Nəmləndirici Serum",
+      "categoryId": 2,
+      "subcategoryId": 201,
+      "price": 32,
+      "discount": 15,
+      "stock": 15,
+      "isNew": true,
+      "showAbout": true,
+      "about": "Dərini dərindən nəmləndirir, təravət və təbii parlaqlıq bəxş edir.",
+      "showIngredients": true,
+      "ingredients": "Hialuron turşusu 2%, Niasinamid, Aloe vera ekstraktı, B5 vitamini.",
+      "showUsage": true,
+      "usage": "Səhər və axşam təmizlənmiş üz dərisinə 3-4 damcı tətbiq edin.",
+      "sizes": [],
+      "colorVariants": [],
+      "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80"
+    },
+    {
+      "id": 3,
+      "name": "Luna Klassik Gödəkcə",
+      "categoryId": 4,
+      "subcategoryId": 401,
+      "price": 89,
+      "discount": 15,
+      "stock": 12,
+      "isNew": true,
+      "showAbout": true,
+      "about": "Küləyə və soyuğa davamlı, yüngül və şık kəsimli qadın gödəkcəsi.",
+      "showIngredients": true,
+      "ingredients": "Üst qat: 100% suya davamlı poliester. Astar: nəfəs alan pambıq qarışığı.",
+      "showUsage": true,
+      "usage": "30°C temperaturda zərif rejimdə yuyun. Ütüləmək tövsiyə edilmir.",
+      "sizes": ["XS", "S", "M", "L", "36", "38", "40"],
+      "colorVariants": [
+        { "color": "Qara", "hex": "#1c1917", "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" },
+        { "color": "Bej", "hex": "#d6c5b3", "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" }
+      ],
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"
+    },
+    {
+      "id": 4,
+      "name": "Zərif İpək Don",
+      "categoryId": 4,
+      "subcategoryId": 402,
+      "price": 65,
+      "discount": 20,
+      "stock": 9,
+      "isNew": true,
+      "showAbout": true,
+      "about": "Ziyafət və gündəlik istifadə üçün yumşaq, axıcı parçadan hazırlanmış don.",
+      "showIngredients": true,
+      "ingredients": "80% viskoza, 20% təbii ipək qarışığı.",
+      "showUsage": false,
+      "usage": "",
+      "sizes": ["S", "M", "L", "38", "40", "42"],
+      "colorVariants": [
+        { "color": "Qırmızı", "hex": "#be123c", "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" }
+      ],
+      "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80"
+    },
+    {
+      "id": 5,
+      "name": "Eko Ev Təmizləyici Set",
+      "categoryId": 3,
+      "subcategoryId": 301,
+      "price": 24,
+      "discount": 0,
+      "stock": 30,
+      "isNew": false,
+      "showAbout": true,
+      "about": "Təbii sitrus ekstraktlı, allergiya yaratmayan mətbəx və səth təmizləyici.",
+      "showIngredients": true,
+      "ingredients": "Bitki mənşəli səthi aktiv maddələr, limon yağı, təmizlənmiş su.",
+      "showUsage": true,
+      "usage": "Səthə püskürdün, 1 dəqiqə gözləyin və nəm dəsmalla silin.",
+      "sizes": [],
+      "colorVariants": [],
+      "image": "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600&q=80"
+    },
+    {
+      "id": 6,
+      "name": "Klassik Trikotaj Kardigan",
+      "categoryId": 4,
+      "subcategoryId": 403,
+      "price": 48,
+      "discount": 10,
+      "stock": 11,
+      "isNew": false,
+      "showAbout": true,
+      "about": "Sərin havalar üçün yumşaq, pambıq qarışıqlı zərif kardigan.",
+      "showIngredients": true,
+      "ingredients": "70% pambıq, 30% akril.",
+      "showUsage": false,
+      "usage": "",
+      "sizes": ["S", "M", "L", "XL"],
+      "colorVariants": [],
+      "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80"
+    }
+  ],
+  "users": [],
+  "orders": []
+}

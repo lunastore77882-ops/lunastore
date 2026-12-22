@@ -1,0 +1,12 @@
+node_modules/
+.env*
+!.env.example
+.vercel/
+
+# Lokal məlumatlar (istifadəçilər, sifarişlər) repoya düşməməlidir
+data/db.json
+data/db.json.tmp
+public/uploads/
+
+# `npm run build` yaradır
+public/vendor/

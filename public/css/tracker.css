@@ -1,0 +1,110 @@
+.tracker {
+  --gold: #d4a52c;
+  --gold-light: #f7de8b;
+  --gold-deep: #a87612;
+  --travel: 1.6s;
+  --drive: cubic-bezier(.65, 0, .35, 1);
+  position: relative;
+  padding-top: 34px;
+}
+
+.tracker-line {
+  position: absolute;
+  top: 40px;
+  left: calc(50% / var(--steps));
+  right: calc(50% / var(--steps));
+  height: 4px;
+  border-radius: 99px;
+  background: #e7e5e4;
+}
+.tracker-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--progress) * 100%);
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
+  box-shadow: 0 0 10px rgb(212 165 44 / .55);
+  transition: width var(--travel) var(--drive);
+}
+.tracker-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .85), transparent);
+  translate: -100% 0;
+  animation: tracker-shine 2.4s ease-in-out infinite;
+}
+
+.tracker-truck {
+  position: absolute;
+  bottom: 7px;
+  left: calc(var(--progress) * 100%);
+  width: 40px;
+  height: 26px;
+  translate: -50% 0;
+  filter: drop-shadow(0 3px 5px rgb(168 118 18 / .45));
+  transition: left var(--travel) var(--drive);
+}
+.tracker-truck::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: calc(100% - 1px);
+  width: 16px;
+  height: 11px;
+  background: repeating-linear-gradient(to bottom, var(--gold) 0 2px, transparent 2px 4.5px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+  mask-image: linear-gradient(90deg, transparent, #000);
+  opacity: 0;
+  transition: opacity .25s;
+}
+.tracker-truck svg { display: block; overflow: visible; animation: tracker-idle 1.8s ease-in-out infinite; }
+.truck-cargo { fill: rgb(var(--primary-900)); stroke: var(--gold); stroke-width: 1.5; }
+.truck-cab { fill: var(--gold); }
+.truck-window { fill: #fff8e1; }
+.truck-moon { fill: var(--gold-light); }
+.truck-wheel circle { fill: rgb(var(--primary-900)); stroke: #fff; stroke-width: 1.5; }
+.truck-wheel path { stroke: var(--gold-light); stroke-width: 1.5; }
+.truck-wheel { transform-box: fill-box; transform-origin: center; }
+
+.is-moving .tracker-truck::before { opacity: 1; }
+.is-moving .tracker-truck svg { animation: tracker-idle .28s linear infinite; }
+.is-moving .truck-wheel { animation: tracker-spin .45s linear infinite; }
+.is-reversing .tracker-truck { scale: -1 1; }
+.is-delivered .tracker-truck svg { animation: none; }
+
+.tracker-steps { position: relative; display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); }
+.tracker-steps li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-inline: 1px; text-align: center; }
+.tracker-dot {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #e7e5e4;
+  border-radius: 99px;
+  background: #fff;
+  transition: background-color .3s var(--delay, 0ms), border-color .3s var(--delay, 0ms);
+}
+.tracker-label {
+  font-size: clamp(10px, 2.6vw, 12px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #a8a29e;
+  overflow-wrap: anywhere;
+  transition: color .3s var(--delay, 0ms);
+}
+.tracker-steps .is-done .tracker-dot { border-color: var(--gold-light); background: var(--gold-deep); }
+.tracker-steps .is-done .tracker-label { color: #57534e; }
+.tracker-steps .is-current .tracker-dot { animation: tracker-pulse 1.8s ease-out var(--delay, 0ms) infinite; }
+.tracker-steps .is-current .tracker-label { font-weight: 800; color: rgb(var(--primary-900)); }
+
+@keyframes tracker-shine { 60%, 100% { translate: 100% 0; } }
+@keyframes tracker-idle { 50% { translate: 0 -1.5px; } }
+@keyframes tracker-spin { to { rotate: 360deg; } }
+@keyframes tracker-pulse {
+  from { box-shadow: 0 0 0 0 rgb(212 165 44 / .6); }
+  to { box-shadow: 0 0 0 9px rgb(212 165 44 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracker *, .tracker *::before, .tracker *::after { animation: none !important; transition: none !important; }
+}

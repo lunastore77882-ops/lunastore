@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="{{primaryColor}}" />
+  <title>{{storeName}} — Onlayn Mağaza & Rəqəmsal Kataloq</title>
+  <meta name="description" content="{{description}}" />
+  <meta property="og:title" content="{{storeName}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:image" content="{{logo}}" />
+  <link rel="icon" href="{{favicon}}" />
+  <link rel="preload" href="{{logo}}" as="image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/tailwind-theme.js"></script>
+  <link rel="stylesheet" href="/vendor/swiper/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="/vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/theme-base.css" />
+  <link rel="stylesheet" href="/css/store.css" />
+  <link rel="stylesheet" href="/theme.css" />
+  <noscript><style>.preloader { display: none; }</style></noscript>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased flex flex-col min-h-screen">
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img src="{{logo}}" alt="" class="preloader-logo" width="440" height="321" />
+      <span class="preloader-bar"><span></span></span>
+    </div>
+  </div>
+  <script>setTimeout(function () { var p = document.getElementById('preloader'); if (p) p.classList.add('is-done'); }, 5000);</script>
+
+  <div id="top"></div>
+  <div class="announce" {{announcementHidden}}>{{announcement}}</div>
+
+  <header id="siteHeader" class="site-header">
+    <div class="header-bar">
+      <div class="container-x header-row">
+        <button type="button" class="icon-btn lg:!hidden" data-action="open-menu" aria-label="Menyu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <a href="#top" class="brand mr-auto lg:mr-0" aria-label="{{storeName}} ana səhifə">
+          <img src="{{logo}}" alt="{{storeName}}" class="brand-logo" width="440" height="321" />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7" id="headerNav" aria-label="Kateqoriyalar"></nav>
+
+        <div class="flex items-center gap-2">
+          <label class="search-field hidden md:flex lg:w-48 xl:w-60">
+            <i data-lucide="search" class="w-4 h-4 shrink-0 text-stone-400"></i>
+            <input type="search" class="js-search" placeholder="Məhsul axtar..." aria-label="Məhsul axtar" />
+          </label>
+          <button type="button" class="icon-btn md:!hidden" data-action="toggle-search" aria-label="Axtarış" aria-expanded="false">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+          <button type="button" class="icon-btn cart-btn" data-action="open-cart" aria-label="Səbət">
+            <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+            <span class="hidden sm:inline">Səbət</span>
+            <span id="cartCount" class="cart-count">0</span>
+          </button>
+          <div id="authArea" class="flex"></div>
+        </div>
+      </div>
+
+      <div id="mobileSearch" class="mobile-search md:hidden" hidden>
+        <div class="container-x">
+          <label class="search-field flex">
+            <i data-lucide="search" class="w-4 h-4 shrink-0 text-stone-400"></i>
+            <input type="search" class="js-search" placeholder="Məhsul axtar..." aria-label="Məhsul axtar" enterkeyhint="search" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+    <section class="container-x pt-3 md:pt-4" aria-label="Kampaniyalar">
+      <div class="hero swiper" id="heroSwiper">
+        <div class="swiper-wrapper" id="bannerSlides"></div>
+        <div class="hero-controls">
+          <div class="swiper-pagination"></div>
+          <div class="flex gap-2">
+            <button type="button" id="heroPrev" class="hero-arrow" aria-label="Əvvəlki"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+            <button type="button" id="heroNext" class="hero-arrow" aria-label="Növbəti"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-x mt-4 md:mt-6" aria-label="Üstünlüklər">
+      <div class="perk-grid grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-4">
+        <div data-reveal="scale" {{cashbackHidden}}>
+          <div class="perk">
+            <span class="perk-icon"><i data-lucide="gem" class="w-5 h-5"></i></span>
+            <div><div class="text-sm font-extrabold text-stone-900">{{cashbackPercent}}% keşbek</div><div class="text-xs text-stone-500">Hər sifarişdən balansa</div></div>
+          </div>
+        </div>
+        <div data-reveal="scale">
+          <div class="perk">
+            <span class="perk-icon"><i data-lucide="truck" class="w-5 h-5"></i></span>
+            <div><div class="text-sm font-extrabold text-stone-900">Çatdırılma</div><div class="text-xs text-stone-500">Ünvanı xəritədən seçin</div></div>
+          </div>
+        </div>
+        <div data-reveal="scale">
+          <div class="perk">
+            <span class="perk-icon"><i data-lucide="store" class="w-5 h-5"></i></span>
+            <div><div class="text-sm font-extrabold text-stone-900">Özün götür</div><div class="text-xs text-stone-500">Mağazadan rahat təhvil</div></div>
+          </div>
+        </div>
+        <div data-reveal="scale">
+          <div class="perk">
+            <span class="perk-icon"><i data-lucide="package-check" class="w-5 h-5"></i></span>
+            <div><div class="text-sm font-extrabold text-stone-900">Şəxsi kabinet</div><div class="text-xs text-stone-500">Sifarişlərinizi izləyin</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kateqoriyalar" class="container-x mt-12 md:mt-20">
+      <div data-reveal="slide-left" class="mb-5 md:mb-8">
+        <p class="eyebrow">Kateqoriyalar</p>
+        <h2 class="h-section mt-1">Nə axtarırsınız?</h2>
+      </div>
+      <div id="categoryShowcase" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-5"></div>
+    </section>
+
+    <section class="container-x mt-12 md:mt-20" aria-label="Loyallıq proqramı" {{cashbackHidden}}>
+      <div data-reveal="scale">
+        <div class="loyalty">
+          <div class="loyalty-moon" aria-hidden="true"></div>
+          <div class="relative max-w-xl">
+            <div data-reveal="slide-left">
+              <p class="eyebrow !text-rose-300">{{storeName}} Loyallıq Kartı</p>
+              <h2 class="mt-2 font-extrabold leading-tight tracking-tight" style="font-size:clamp(1.5rem,1.1rem + 2vw,2.75rem)">
+                Hər sifarişdən <span class="text-rose-300">{{cashbackPercent}}%</span> balansınıza qayıdır
+              </h2>
+              <p class="mt-3 text-sm md:text-base text-stone-300">Qeydiyyatdan keçin, şəxsi kartınızı əldə edin və sifarişlərinizi bir yerdən izləyin.</p>
+            </div>
+            <div data-reveal="slide-right" class="mt-6">
+              <button type="button" class="btn btn-light shine magnetic" data-action="loyalty">Kartımı göstər <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mehsullar" class="container-x mt-12 md:mt-20">
+      <div data-reveal="slide-right" class="mb-4 md:mb-6 flex items-end justify-between gap-3">
+        <div>
+          <p class="eyebrow">Kolleksiya</p>
+          <h2 class="h-section mt-1">Məhsullar</h2>
+        </div>
+        <span id="resultCount" class="text-xs md:text-sm font-semibold text-stone-400" aria-live="polite"></span>
+      </div>
+      <div class="tabs" id="categoryTabs" role="group" aria-label="Kateqoriya filtri"></div>
+      <div class="tabs !pb-3" id="subcategoryTabs" role="group" aria-label="Alt kateqoriya filtri" hidden></div>
+      <div id="productsGrid" class="product-grid mt-3 md:mt-5"></div>
+    </section>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-300 mt-16 md:mt-24">
+    <div class="container-x py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+      <div data-reveal="fade-up" class="col-span-2 md:col-span-1 space-y-3">
+        <div class="w-fit">
+          <img src="/logo-web0.png" alt="Luna" class="h-16 w-auto" loading="lazy">
+        </div>
+        <p class="text-stone-400 leading-relaxed">{{description}}</p>
+      </div>
+      <div data-reveal="fade-up">
+        <h4 class="text-white font-bold mb-3">Kateqoriyalar</h4>
+        <ul id="footerCats" class="space-y-1 text-stone-400"></ul>
+      </div>
+      <div data-reveal="fade-up">
+        <h4 class="text-white font-bold mb-3">Müştəri Xidməti</h4>
+        <ul class="space-y-1 text-stone-400">
+          <li><a href="/cabinet" class="inline-flex min-h-[36px] items-center hover:text-white transition">Şəxsi Kabinet</a></li>
+          <li {{cashbackHidden}}><a href="/cabinet" class="inline-flex min-h-[36px] items-center hover:text-white transition">Loyallıq Kartı və Keşbek</a></li>
+          <li><a href="/cabinet" class="inline-flex min-h-[36px] items-center hover:text-white transition">Sifarişlərim</a></li>
+        </ul>
+      </div>
+      <div data-reveal="fade-up" class="col-span-2 md:col-span-1">
+        <h4 class="text-white font-bold mb-3">Əlaqə</h4>
+        <ul class="space-y-2 text-stone-400" id="footerContact"></ul>
+      </div>
+    </div>
+    <div class="border-t border-stone-800 py-4 px-4 text-center text-xs text-stone-500 safe-bottom">
+      © 2026 {{storeName}}. Bütün hüquqlar qorunur.
+    </div>
+  </footer>
+
+  <div id="menuLayer" class="layer" data-motion="left" hidden>
+    <div class="layer-backdrop" data-close></div>
+    <aside class="layer-panel" role="dialog" aria-modal="true" aria-label="Menyu" tabindex="-1">
+      <div class="flex items-center justify-between border-b border-stone-100 p-4">
+        <img src="{{logo}}" alt="{{storeName}}" class="h-12 w-auto" />
+        <button type="button" class="icon-btn" data-close aria-label="Bağla"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <nav class="layer-scroll p-3" data-lenis-prevent>
+        <button type="button" class="menu-link menu-stagger" data-action="select-category" data-category="all">Bütün məhsullar <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        <div id="menuCategories"></div>
+        <div class="menu-stagger mt-2 border-t border-stone-100 pt-2">
+          <a href="/cabinet" class="menu-link text-sm">Sifarişlərim <i data-lucide="package" class="w-4 h-4"></i></a>
+        </div>
+      </nav>
+      <div id="menuAccount" class="border-t border-stone-100 p-4 safe-bottom"></div>
+    </aside>
+  </div>
+
+  <div id="cartLayer" class="layer" data-motion="right" hidden>
+    <div class="layer-backdrop" data-close></div>
+    <aside class="layer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+      <div class="flex justify-between items-center border-b border-stone-100 px-4 sm:px-6 py-3">
+        <h2 id="cartTitle" class="text-lg font-extrabold flex items-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5 text-rose-600"></i> Səbətim</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Bağla"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="layer-scroll px-4 sm:px-6 py-4 space-y-4" data-lenis-prevent>
+        <div id="cartItems" class="space-y-3"></div>
+
+        <div class="space-y-3 border-t border-stone-100 pt-4">
+          <div id="cartUserInfo" class="bg-rose-50 border border-rose-100 rounded-2xl p-3 text-xs space-y-0.5" hidden>
+            <div class="font-bold text-rose-800">Alıcı: <span id="cartUserName"></span></div>
+            <div class="text-rose-700">Telefon: <span id="cartUserPhone"></span></div>
+          </div>
+
+          <div id="deliverySwitch" class="segment" data-index="0">
+            <button type="button" data-action="delivery-type" data-type="delivery" aria-pressed="true">Çatdırılma</button>
+            <button type="button" data-action="delivery-type" data-type="pickup" aria-pressed="false">Özüm götürəcəm</button>
+          </div>
+
+          <div id="deliveryFields" class="space-y-2.5">
+            <input id="orderAddress" type="text" placeholder="Çatdırılma ünvanını əllə yazın..." aria-label="Çatdırılma ünvanı" autocomplete="street-address" class="field" />
+            <div class="text-[11px] text-stone-500">Və ya xəritədə nöqtəni seçin:</div>
+            <button id="locateButton" type="button" data-action="locate" class="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-rose-700 hover:underline">
+              <i data-lucide="locate-fixed" class="w-4 h-4"></i> Mövcud məkanımı işarələ
+            </button>
+            <div id="locationError" role="status" class="text-xs text-red-600" hidden></div>
+            <div id="deliveryMap"></div>
+            <div id="mapCoordLabel" class="text-[11px] text-emerald-600 font-semibold" hidden></div>
+          </div>
+
+          <input id="orderNote" type="text" placeholder="Qeyd (istəyə bağlı)" aria-label="Qeyd" class="field" />
+
+          <fieldset class="space-y-2">
+            <legend class="text-xs font-bold uppercase text-stone-500 mb-2">Ödəniş üsulu</legend>
+            <div id="paymentOptions" class="space-y-2"></div>
+          </fieldset>
+
+          <div id="cashbackBox" class="cashback-box" hidden>
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2 font-bold"><i data-lucide="gem" class="w-4 h-4 text-rose-600"></i> Keşbek balansı</span>
+              <strong id="cashbackBalance" class="whitespace-nowrap">0.00 ₼</strong>
+            </div>
+            <label class="cashback-switch">
+              <span>Keşbek balansından istifadə et</span>
+              <input id="useCashback" type="checkbox" role="switch" />
+            </label>
+            <div id="cashbackFields" class="space-y-1.5" hidden>
+              <div class="flex gap-2">
+                <input id="cashbackAmount" type="number" min="0" step="0.01" inputmode="decimal" class="field min-w-0" aria-label="İstifadə ediləcək keşbek məbləği" />
+                <button type="button" data-action="cashback-max" class="btn btn-dark !rounded-2xl shrink-0">Hamısı</button>
+              </div>
+              <p id="cashbackHint" class="text-[11px] text-stone-500"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-100 px-4 sm:px-6 pt-3 space-y-3 safe-bottom">
+        <div class="space-y-1 text-sm text-stone-500">
+          <div class="flex justify-between"><span>Məhsullar:</span><span id="cartSubtotal">0.00 ₼</span></div>
+          <div class="flex justify-between"><span>Çatdırılma:</span><span id="cartDelivery">0.00 ₼</span></div>
+          <div id="cartCashbackRow" class="flex justify-between font-semibold text-emerald-600" hidden><span>Keşbekdən ödənilir:</span><span id="cartCashbackUsed"></span></div>
+          <p id="freeDeliveryHint" class="text-xs font-semibold text-emerald-600" hidden></p>
+        </div>
+        <div class="flex justify-between font-extrabold text-lg">
+          <span>Cəmi:</span>
+          <span id="cartTotal" class="text-rose-600">0.00 ₼</span>
+        </div>
+        <div id="cartEarnRow" class="flex justify-between !mt-0.5 text-xs font-semibold text-stone-500" hidden><span>Qazanacağınız keşbek:</span><span id="cartEarn" class="text-emerald-600"></span></div>
+        <button type="button" id="submitOrder" data-action="submit-order" class="btn btn-primary shine w-full !rounded-2xl">Sifarişi Təsdiqlə</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="productLayer" class="layer" data-motion="modal" hidden>
+    <div class="layer-backdrop" data-close></div>
+    <div class="layer-panel !max-w-4xl" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button type="button" class="icon-btn close-btn shadow-md !bg-white/90" data-close aria-label="Bağla"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="product-layout" data-lenis-prevent>
+        <div class="product-visual"><img id="modalImg" src="{{logo}}" alt="" /></div>
+        <div class="product-info">
+          <div id="modalScroll" class="md:flex-1 md:min-h-0 md:overflow-y-auto md:overscroll-contain">
+            <div id="modalBody" class="flex flex-col gap-4 p-5 md:p-8">
+              <div class="md:pr-10">
+                <span id="modalBadge" class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-0.5 rounded-full mb-2" hidden>Yeni</span>
+                <h2 id="modalTitle" class="text-xl md:text-2xl font-extrabold text-stone-900"></h2>
+                <div class="flex flex-wrap items-baseline gap-2 mt-2">
+                  <span id="modalPrice" class="text-2xl font-extrabold text-rose-600"></span>
+                  <span id="modalOldPrice" class="text-sm text-stone-400 line-through"></span>
+                  <span id="modalStock" class="ml-auto text-xs font-bold text-emerald-600"></span>
+                </div>
+                <div id="modalCashback" class="earn-badge mt-2" hidden><i data-lucide="gem" class="w-3 h-3"></i> <span id="modalCashbackText"></span></div>
+              </div>
+              <div id="modalColorWrap" class="space-y-2">
+                <div class="text-xs font-bold uppercase text-stone-500">Rəng: <span id="selectedColorName" class="text-stone-900"></span></div>
+                <div id="modalColors" class="flex flex-wrap gap-2"></div>
+              </div>
+              <div id="modalSizeWrap" class="space-y-2">
+                <div class="text-xs font-bold uppercase text-stone-500">Ölçü seçin:</div>
+                <div id="modalSizes" class="flex flex-wrap gap-2"></div>
+              </div>
+              <div class="space-y-3 text-sm border-t border-stone-100 pt-4">
+                <div id="modalAboutWrap"><div class="font-bold text-stone-900">Məhsul haqqında</div><p id="modalAbout" class="text-stone-600 mt-0.5"></p></div>
+                <div id="modalIngWrap"><div class="font-bold text-stone-900">Tərkibi</div><p id="modalIng" class="text-stone-600 mt-0.5"></p></div>
+                <div id="modalUsageWrap"><div class="font-bold text-stone-900">Tətbiq qaydası</div><p id="modalUsage" class="text-stone-600 mt-0.5"></p></div>
+              </div>
+            </div>
+          </div>
+          <div class="sticky bottom-0 border-t border-stone-100 bg-white px-5 md:px-8 pt-3 safe-bottom">
+            <button type="button" id="modalAddBtn" data-action="add-to-cart" class="btn btn-primary shine w-full !rounded-2xl">Səbətə əlavə et</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="authLayer" class="layer" data-motion="modal" hidden>
+    <div class="layer-backdrop" data-close></div>
+    <div class="layer-panel !max-w-sm" role="dialog" aria-modal="true" aria-labelledby="authTitle" tabindex="-1">
+      <div class="layer-scroll p-6 space-y-4 safe-bottom" data-lenis-prevent>
+        <div class="flex justify-between items-center gap-3">
+          <h3 id="authTitle" class="text-lg font-extrabold">{{storeName}} — Şəxsi Kabinet</h3>
+          <button type="button" class="icon-btn" data-close aria-label="Bağla"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="authSwitch" class="segment" data-index="0">
+          <button type="button" data-action="auth-mode" data-mode="login" aria-pressed="true">Daxil ol</button>
+          <button type="button" data-action="auth-mode" data-mode="register" aria-pressed="false">Qeydiyyat</button>
+        </div>
+        <form class="space-y-3">
+          <div id="authNames" class="grid grid-cols-2 gap-3" hidden>
+            <input id="authName" type="text" placeholder="Ad" aria-label="Ad" autocomplete="given-name" class="field" />
+            <input id="authSurname" type="text" placeholder="Soyad" aria-label="Soyad" autocomplete="family-name" class="field" />
+          </div>
+          <input id="authPhone" type="text" placeholder="Telefon və ya e-poçt" aria-label="Telefon və ya e-poçt" autocomplete="username" required class="field" />
+          <input id="authEmail" type="email" placeholder="E-poçt (istəyə bağlı)" aria-label="E-poçt" autocomplete="email" class="field" hidden />
+          <input id="authPass" type="password" placeholder="Şifrə" aria-label="Şifrə" autocomplete="current-password" required class="field" />
+          <p id="authError" class="text-xs text-red-600" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary shine w-full !rounded-2xl">Davam et</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status">
+    <i data-lucide="check-circle" class="w-4 h-4 shrink-0 text-emerald-400"></i>
+    <span id="toastText" class="flex-1 min-w-0"></span>
+    <button type="button" id="toastAction" data-action="open-cart" class="shrink-0 min-h-[36px] rounded-full bg-white/10 px-3 text-xs font-bold hover:bg-white/20" hidden>Səbətə bax</button>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/vendor/gsap/gsap.min.js"></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="/vendor/lenis/lenis.min.js"></script>
+  <script src="/vendor/swiper/swiper-bundle.min.js"></script>
+  <script type="module" src="/js/store/main.js"></script>
+</body>
+</html>

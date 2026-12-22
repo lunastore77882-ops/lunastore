@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şəxsi Kabinet — {{storeName}}</title>
+  <link rel="icon" href="{{favicon}}" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/tailwind-theme.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/theme-base.css" />
+  <link rel="stylesheet" href="/css/tracker.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased flex flex-col min-h-screen" data-store="{{storeName}}" data-currency="{{currencySymbol}}">
+  <header class="bg-white border-b sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex justify-between items-center gap-3">
+      <a href="/" class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-stone-900">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-rose-600"></i> {{storeName}} Mağazasına qayıt
+      </a>
+      <button type="button" id="logoutButton" class="flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-red-600 transition min-h-[44px]">
+        <i data-lucide="log-out" class="w-4 h-4"></i> Çıxış
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-6 flex-1 w-full" id="content">
+    <p class="text-center text-stone-400">Yüklənir...</p>
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script type="module" src="/js/store/cabinet.js"></script>
+</body>
+</html>
