@@ -49,10 +49,6 @@ export function render({ orders, products, users }) {
     statCard('users', 'İstifadəçi', users.length)
   ].join('');
 
-  const badge = $('#pendingBadge');
-  badge.textContent = pending;
-  badge.hidden = !pending;
-
   renderChart(orders);
 
   $('#lowStock').innerHTML = lowStock.length ? lowStock.slice(0, 6).map(p => `

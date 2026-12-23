@@ -68,6 +68,19 @@
         <button type="button" class="icon-btn lg:!hidden" id="menuButton" aria-label="Menyunu aç" aria-controls="sidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
         <h1 id="pageTitle" class="text-lg md:text-xl font-extrabold text-stone-900 truncate">İdarə paneli</h1>
         <span class="chip chip-warn ml-2" id="maintenanceChip" hidden>Texniki rejim</span>
+        <div class="notification-center ml-auto">
+          <button type="button" class="icon-btn notification-button" id="notificationButton" aria-label="Yeni sifariş bildirişləri" aria-expanded="false" aria-controls="notificationDropdown">
+            <i data-lucide="bell"></i>
+            <span class="notification-badge" id="notificationBadge" hidden>0</span>
+          </button>
+          <div class="notification-dropdown" id="notificationDropdown" hidden>
+            <div class="notification-head">
+              <b>Yeni sifarişlər</b>
+              <button type="button" class="notification-close" id="notificationClose" aria-label="Pəncərəni bağla"><i data-lucide="x"></i></button>
+            </div>
+            <div id="notificationList"></div>
+          </div>
+        </div>
         <a href="/" target="_blank" rel="noopener" class="icon-btn ml-auto lg:!hidden" aria-label="Mağazaya bax"><i data-lucide="store"></i></a>
       </header>
 

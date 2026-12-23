@@ -1,6 +1,6 @@
 import { api } from '../api.js';
 import { state } from '../state.js';
-import { $, emptyState, esc, money, mutate, renderIcons } from '../ui.js';
+import { $, confirmDialog, emptyState, esc, money, mutate, renderIcons } from '../ui.js';
 
 function itemTemplate(item) {
   const product = state.data.products.find(p => p.id === item.productId);
@@ -22,7 +22,7 @@ function itemTemplate(item) {
 function orderTemplate(order) {
   const coords = order.mapCoords;
   return `
-    <article class="card !p-4 space-y-2 text-sm">
+    <article id="order-${esc(order.id)}" class="card !p-4 space-y-2 text-sm" data-order-card="${esc(order.id)}">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="min-w-0">
           <b>#${esc(order.id)}</b> — ${esc(order.customerName)}
@@ -33,6 +33,7 @@ function orderTemplate(order) {
           <select data-order="${order.id}" class="field !w-44" aria-label="Sifariş #${esc(order.id)} statusu">
             ${order.tracking.steps.map(s => `<option value="${esc(s.value)}" ${order.status === s.value ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
           </select>
+          <button type="button" class="icon-btn btn-delete" data-action="order-delete" data-id="${esc(order.id)}" aria-label="Sifariş #${esc(order.id)} sil"><i data-lucide="trash-2"></i></button>
         </div>
       </div>
       <div class="text-xs text-stone-600 break-words">
@@ -81,3 +82,15 @@ export function init() {
     mutate(() => api(`/api/admin/orders/${id}/status`, { method: 'PATCH', body: { status: event.target.value } }), 'Sifariş statusu yeniləndi');
   });
 }
+
+export const actions = {
+  'order-delete': async ({ dataset }) => {
+    const order = state.data.orders.find(item => item.id === Number(dataset.id));
+    if (!order) return;
+    if (!await confirmDialog({
+      title: 'Sifariş silinsin?',
+      message: `Bu sifarişi silmək istədiyinizə əminsiniz? #${order.id}`
+    })) return;
+    await mutate(() => api(`/api/admin/orders/${order.id}`, { method: 'DELETE' }), 'Sifariş silindi');
+  }
+};

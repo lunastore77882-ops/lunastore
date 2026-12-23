@@ -8,8 +8,8 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
-import android.media.MediaPlayer
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
@@ -33,7 +33,7 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
         const val ORDER_CHANNEL_ID = "luna_admin_new_orders"
         const val PREFS_NAME = "luna_admin_prefs"
         const val LAST_ORDER_ID = "last_order_id"
-        private const val POLL_INTERVAL_MS = 15_000L
+        private const val POLL_INTERVAL_MS = 7_000L
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -41,7 +41,6 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
     private lateinit var monitorThread: HandlerThread
     private var wakeLock: PowerManager.WakeLock? = null
     private var textToSpeech: TextToSpeech? = null
-    private var mediaPlayer: MediaPlayer? = null
 
     private val pollRunnable = object : Runnable {
         override fun run() {
@@ -60,7 +59,7 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
 
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LunaAdmin::OrderMonitor")
-        wakeLock?.acquire()
+        wakeLock?.acquire(24 * 60 * 60 * 1000L)
 
         textToSpeech = TextToSpeech(this, this)
         createChannels()
@@ -77,7 +76,6 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
     override fun onDestroy() {
         monitorHandler.removeCallbacks(pollRunnable)
         monitorThread.quitSafely()
-        mediaPlayer?.release()
         textToSpeech?.shutdown()
         wakeLock?.release()
         wakeLock = null
@@ -107,9 +105,15 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
             }
             notificationManager.createNotificationChannel(statusChannel)
 
-            val defaultSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            val customSoundId = resources.getIdentifier("yeni_sifaris", "raw", packageName)
+            val notificationSound = if (customSoundId != 0) {
+                Uri.parse("android.resource://$packageName/$customSoundId")
+            } else {
+                RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
+                    ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            }
             val audioAttributes = AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build()
             val orderChannel = NotificationChannel(
@@ -120,7 +124,7 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
                 description = "Yeni Luna sifarişləri üçün xəbərdarlıq"
                 enableVibration(true)
                 vibrationPattern = longArrayOf(0, 500, 200, 500)
-                setSound(defaultSound, audioAttributes)
+                setSound(notificationSound, audioAttributes)
             }
             notificationManager.createNotificationChannel(orderChannel)
         }
@@ -161,7 +165,9 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
             val jsonText = connection.inputStream.bufferedReader().use { it.readText() }
             val json = JSONObject(jsonText)
             val id = json.optLong("id", 0L)
+            val status = json.optString("status", "")
             if (id <= 0L) return
+            if (status.isNotBlank() && status != "Sifariş alındı") return
 
             val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             val previousId = prefs.getLong(LAST_ORDER_ID, 0L)
@@ -223,20 +229,7 @@ class OrderMonitorService : Service(), TextToSpeech.OnInitListener {
 
     private fun playOrderSound(text: String) {
         val resourceId = resources.getIdentifier("yeni_sifaris", "raw", packageName)
-        if (resourceId != 0) {
-            try {
-                mediaPlayer?.release()
-                mediaPlayer = MediaPlayer.create(this, resourceId)
-                mediaPlayer?.setOnCompletionListener { player ->
-                    player.release()
-                    if (mediaPlayer === player) mediaPlayer = null
-                }
-                mediaPlayer?.start()
-                return
-            } catch (_: Exception) {
-                mediaPlayer = null
-            }
-        }
+        if (resourceId != 0) return
 
         textToSpeech?.speak(
             "Yeni sifariş gəldi. $text",

@@ -56,10 +56,8 @@ router.get('/latest-order', asyncHandler(async (req, res) => {
   res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
   const db = await readDB();
   const orders = Array.isArray(db.orders) ? db.orders : [];
-  if (!orders.length) return res.json({ id: 0 });
-
-  // Orders are appended when created, so the last entry is the newest order.
-  const latest = orders[orders.length - 1];
+  const latest = [...orders].reverse().find(order => order.status === 'Sifariş alındı');
+  if (!latest) return res.json({ id: 0, status: '' });
 
   const id = Number(latest.id);
   const total = Number(latest.total);
@@ -67,7 +65,8 @@ router.get('/latest-order', asyncHandler(async (req, res) => {
     id: Number.isFinite(id) ? id : 0,
     customer_name: String(latest.customerName || '').trim(),
     total_amount: Number.isFinite(total) ? Math.round(total * 100) / 100 : 0,
-    created_at: String(latest.createdAtISO || latest.createdAt || '')
+    created_at: String(latest.createdAtISO || latest.createdAt || ''),
+    status: String(latest.status || '')
   });
 }));
 
@@ -374,6 +373,14 @@ router.patch('/orders/:id/status', asyncHandler(async (req, res) => {
 
     return withTracking(order);
   }));
+}));
+
+router.delete('/orders/:id', asyncHandler(async (req, res) => {
+  await updateDB(db => {
+    const order = findById(db.orders, req.params.id, 'Sifariş tapılmadı');
+    db.orders = db.orders.filter(entry => entry !== order);
+  });
+  res.json({ ok: true });
 }));
 
 module.exports = { router, ADMIN_LOGIN, ADMIN_PASS };

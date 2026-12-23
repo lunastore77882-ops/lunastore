@@ -88,6 +88,45 @@ body.drawer-open, body:has(dialog[open]) { overflow: hidden; }
   background: rgb(255 255 255 / .92);
   backdrop-filter: blur(10px);
 }
+.notification-center { position: relative; flex-shrink: 0; }
+.notification-button { position: relative; }
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0 5px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+.notification-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(480px, calc(100vh - 90px));
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 45px -18px rgb(28 25 23 / .45);
+}
+.notification-head { display: flex; align-items: center; justify-content: space-between; padding: .75rem .85rem; border-bottom: 1px solid var(--line); }
+.notification-close { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; }
+.notification-close:hover { background: #f5f5f4; }
+.notification-item { display: block; width: 100%; padding: .8rem .85rem; border-bottom: 1px solid #f5f5f4; text-align: left; }
+.notification-item:last-child { border-bottom: 0; }
+.notification-item:hover { background: #fafaf9; }
+.notification-item.is-read { opacity: .65; }
 .content { padding: clamp(.75rem, 3vw, 2rem); max-width: 1500px; }
 
 /* ---------- Ümumi komponentlər ---------- */
