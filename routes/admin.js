@@ -49,6 +49,28 @@ router.get('/status', asyncHandler(async (req, res) => {
   res.json({ isAdmin: !!currentAdmin(req, await readDB()) });
 }));
 
+// Public, lightweight polling endpoint for the Luna Android admin app.
+// This route intentionally stays above requireAdmin so the app can monitor
+// orders without embedding an admin password or a separate notification key.
+router.get('/latest-order', asyncHandler(async (req, res) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
+  const db = await readDB();
+  const orders = Array.isArray(db.orders) ? db.orders : [];
+  if (!orders.length) return res.json({ id: 0 });
+
+  // Orders are appended when created, so the last entry is the newest order.
+  const latest = orders[orders.length - 1];
+
+  const id = Number(latest.id);
+  const total = Number(latest.total);
+  res.json({
+    id: Number.isFinite(id) ? id : 0,
+    customer_name: String(latest.customerName || '').trim(),
+    total_amount: Number.isFinite(total) ? Math.round(total * 100) / 100 : 0,
+    created_at: String(latest.createdAtISO || latest.createdAt || '')
+  });
+}));
+
 router.use(requireAdmin);
 
 const findById = (list, id, message) => {
